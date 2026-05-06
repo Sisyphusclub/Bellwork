@@ -1,0 +1,8 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "This redesign changes the app shell, views, and shared components in the frontend structure."}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "This task heavily changes Vue SFC layout and reusable UI component presentation."}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "This task should preserve the current pattern of colocated component/view Composition API logic."}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "The redesign must keep local view/component state patterns and avoid premature global stores."}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "The redesign should keep shared contracts and typed props/emits intact."}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "The redesign should keep API access centralized and route orchestration in views."}

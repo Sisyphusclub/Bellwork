@@ -1,0 +1,5 @@
+{"file": ".claude/commands/trellis/finish-work.md", "reason": "Finish work checklist"}
+{"file": ".claude/commands/trellis/check.md", "reason": "Code quality check spec"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Check should validate backend guideline coverage."}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Check should validate frontend guideline coverage."}
+{"file": ".trellis/spec/guides/index.md", "reason": "Check should keep code-reuse and cross-layer guidance visible while reviewing guideline content."}

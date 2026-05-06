@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理人员调度系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0099FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #1e293b; /* slate-800 */
+        }
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-brand/20 selection:text-brand">
+
+    <nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-[1400px] mx-auto px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center shadow-md shadow-brand/20">
+                    <i class="ph ph-kanban text-white text-lg"></i>
+                </div>
+                <h1 class="text-[16px] font-semibold tracking-tight text-slate-900">项目管理人员调度系统</h1>
+            </div>
+            
+            <div class="flex p-1 bg-slate-100 border border-slate-200 rounded-md">
+                <button class="px-4 py-1.5 text-sm font-medium rounded bg-white text-brand shadow-sm border border-slate-200/50 transition-all">
+                    仪表盘
+                </button>
+                <button class="px-4 py-1.5 text-sm font-medium rounded text-slate-500 hover:text-slate-800 transition-all">
+                    项目管理
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-[1400px] mx-auto px-8 py-8 space-y-6">
+        
+        <div class="grid grid-cols-4 gap-6">
+            <div class="border border-slate-200 bg-white rounded-xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                <h2 class="text-sm font-medium text-slate-600 flex items-center gap-2 mb-6">
+                    <i class="ph ph-squares-four text-slate-400"></i> 项目概览
+                </h2>
+                <div class="grid grid-cols-2 gap-y-6 gap-x-4">
+                    <div>
+                        <div class="text-3xl font-semibold tracking-tight text-slate-800">8</div>
+                        <div class="text-xs text-slate-500 mt-1.5">总项目数</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold tracking-tight text-brand">6</div>
+                        <div class="text-xs text-slate-500 mt-1.5">进行中项目</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold tracking-tight text-emerald-500">1</div>
+                        <div class="text-xs text-slate-500 mt-1.5">已完成项目</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold tracking-tight text-amber-500">4</div>
+                        <div class="text-xs text-slate-500 mt-1.5">高优项目</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <h2 class="text-sm font-medium text-slate-600 flex items-center gap-2 mb-6">
+                    <i class="ph ph-chart-pie-slice text-slate-400"></i> 状态分布
+                </h2>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand"></span> 进行中</span>
+                            <span class="text-slate-800 font-medium">75%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 已完成</span>
+                            <span class="text-slate-800 font-medium">12.5%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 未开始</span>
+                            <span class="text-slate-800 font-medium">12.5%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-slate-300 rounded-full" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <h2 class="text-sm font-medium text-slate-600 flex items-center gap-2 mb-6">
+                    <i class="ph ph-warning-circle text-slate-400"></i> 优先级分布
+                </h2>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600">高优先级</span>
+                            <span class="text-slate-800 font-medium">4</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600">中优先级</span>
+                            <span class="text-slate-800 font-medium">2</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-500 rounded-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600">低优先级</span>
+                            <span class="text-slate-800 font-medium">2</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-slate-400 rounded-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 bg-white rounded-xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                <h2 class="text-sm font-medium text-slate-600 flex items-center gap-2">
+                    <i class="ph ph-trend-up text-slate-400"></i> 核心节点冲刺趋势
+                </h2>
+                <div class="flex-1 flex items-end justify-between pt-8 pb-2">
+                    <div class="w-8 bg-slate-100 rounded-t-sm h-[30%] hover:bg-slate-200 transition-colors"></div>
+                    <div class="w-8 bg-slate-100 rounded-t-sm h-[45%] hover:bg-slate-200 transition-colors"></div>
+                    <div class="w-8 bg-brand/10 border-t-2 border-brand rounded-t-sm h-[60%] relative">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-medium text-brand bg-brand/10 px-1.5 py-0.5 rounded">Now</div>
+                    </div>
+                    <div class="w-8 bg-slate-100 rounded-t-sm h-[50%] hover:bg-slate-200 transition-colors"></div>
+                    <div class="w-8 bg-slate-100 rounded-t-sm h-[85%] hover:bg-slate-200 transition-colors"></div>
+                    <div class="w-8 bg-slate-300 rounded-t-sm h-[100%]"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-medium text-slate-400 border-t border-slate-100 pt-3">
+                    <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="border border-slate-200 bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+                <h2 class="text-sm font-semibold text-slate-800">项目列表</h2>
+                <div class="flex gap-2">
+                    <button class="p-1.5 text-slate-500 hover:text-brand hover:bg-brand/5 rounded transition-colors">
+                        <i class="ph ph-funnel text-lg"></i>
+                    </button>
+                    <button class="p-1.5 text-slate-500 hover:text-brand hover:bg-brand/5 rounded transition-colors">
+                        <i class="ph ph-dots-three text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <table class="w-full text-sm text-left border-collapse">
+                <thead class="text-slate-500 bg-slate-50 border-b border-slate-200">
+                    <tr>
+                        <th class="px-6 py-3 font-medium w-1/4">项目名称</th>
+                        <th class="px-6 py-3 font-medium">项目经理</th>
+                        <th class="px-6 py-3 font-medium">优先级</th>
+                        <th class="px-6 py-3 font-medium">状态</th>
+                        <th class="px-6 py-3 font-medium w-48">进度</th>
+                        <th class="px-6 py-3 font-medium">预计结束时间</th>
+                        <th class="px-6 py-3 font-medium text-right">操作</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    <tr class="hover:bg-slate-50 transition-colors group">
+                        <td class="px-6 py-4 font-medium text-slate-800 flex items-center gap-3">
+                            <i class="ph ph-shopping-cart text-slate-400 text-lg"></i> 电商平台重构
+                        </td>
+                        <td class="px-6 py-4">张三</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-50 text-rose-600 border border-rose-100">高</span>
+                        </td>
+                        <td class="px-6 py-4 flex items-center gap-2">
+                            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-50"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-brand"></span></span>
+                            <span class="text-brand font-medium">进行中</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-brand rounded-full" style="width: 75%"></div>
+                                </div>
+                                <span class="text-xs text-slate-500 w-8 tabular-nums">75%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 tabular-nums text-slate-500">2026/06/30</td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-slate-400 hover:text-brand transition-colors" title="查看"><i class="ph ph-eye text-lg"></i></button>
+                                <button class="text-slate-400 hover:text-brand transition-colors" title="编辑"><i class="ph ph-pencil-simple text-lg"></i></button>
+                                <button class="text-slate-400 hover:text-rose-500 transition-colors" title="删除"><i class="ph ph-trash text-lg"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition-colors group">
+                        <td class="px-6 py-4 font-medium text-slate-800 flex items-center gap-3">
+                            <i class="ph ph-device-mobile text-slate-400 text-lg"></i> 移动应用开发
+                        </td>
+                        <td class="px-6 py-4">钱七</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-50 text-rose-600 border border-rose-100">高</span>
+                        </td>
+                        <td class="px-6 py-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-brand"></span> <span class="text-brand font-medium">进行中</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-brand rounded-full" style="width: 45%"></div>
+                                </div>
+                                <span class="text-xs text-slate-500 w-8 tabular-nums">45%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 tabular-nums text-slate-500">2026/07/15</td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-slate-400 hover:text-brand transition-colors"><i class="ph ph-eye text-lg"></i></button>
+                                <button class="text-slate-400 hover:text-brand transition-colors"><i class="ph ph-pencil-simple text-lg"></i></button>
+                                <button class="text-slate-400 hover:text-rose-500 transition-colors"><i class="ph ph-trash text-lg"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition-colors group">
+                        <td class="px-6 py-4 font-medium text-slate-800 flex items-center gap-3">
+                            <i class="ph ph-database text-slate-400 text-lg"></i> 内部管理系统升级
+                        </td>
+                        <td class="px-6 py-4">钱七</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">低</span>
+                        </td>
+                        <td class="px-6 py-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span class="text-emerald-600 font-medium">已完成</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="text-xs text-emerald-600 font-medium w-8 tabular-nums">100%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 tabular-nums text-slate-400">2026/03/15</td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-slate-400 hover:text-brand transition-colors"><i class="ph ph-eye text-lg"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

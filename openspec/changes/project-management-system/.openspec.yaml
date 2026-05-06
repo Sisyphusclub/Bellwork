@@ -1,0 +1,65 @@
+schema: spec-driven
+created: 2026-04-21
+
+context: |
+  Approved scope: project management personnel assignment system v1.
+  Repository defaults:
+  - Use a pnpm workspace.
+  - Use apps/web for the Vue 3 frontend, apps/api for the NestJS backend, and packages/contracts for shared TypeScript contracts only.
+  Frontend stack: Vue 3, TypeScript, Element Plus, Pinia, Vue Router, ECharts.
+  Frontend defaults:
+  - Use standalone pages/routes for dashboard, project list, project detail, project create, and project edit flows instead of dialogs or drawers.
+  - Keep form models aligned with canonical write DTOs.
+  - Preload project groups and teams for forms; keep user lookup searchable through API queries.
+  Backend stack: NestJS, Prisma, PostgreSQL.
+  API defaults:
+  - Freeze project CRUD routes, lookup routes, and GET /project-dashboard/summary as canonical endpoints.
+  - Use single-value filters with page=1, pageSize=20, sortBy=updatedAt, and sortOrder=desc as canonical defaults.
+  - Use the same query contract for GET /projects and GET /project-dashboard/summary.
+  Error defaults:
+  - Use 400 for malformed query/payload structure.
+  - Use 404 for missing or soft-deleted resources.
+  - Use 409 for duplicate business keys and stale rowVersion conflicts.
+  - Use 422 for business validation failures.
+  Persistence defaults:
+  - Use Project and ProjectAssignment as the core writable models.
+  - Use ProjectGroup, Team, and User as minimal reference-data models.
+  - Project fields: id, projectGroupId, responsibleTeamId, projectName, releaseVersion, priority, status, progress, plannedStartDate, plannedEndDate, actualStartDate, actualEndDate, remark, rowVersion, createdAt, updatedAt, deletedAt.
+  - ProjectAssignment fields: id, projectId, userId, role, createdAt.
+  - ProjectGroup fields: id, name, createdAt, updatedAt.
+  - Team fields: id, name, createdAt, updatedAt.
+  - User fields: id, displayName, createdAt, updatedAt.
+  - rowVersion uses Int, starts at 1, and increments by 1 on every successful update.
+  - Soft delete uses deletedAt and deleted rows are hidden by default.
+  - Project assignment uniqueness uses (projectId, userId, role).
+  - Project list and dashboard queries depend on indexed updatedAt and high-frequency filter fields.
+  Domain constraints:
+  - Project manager: exactly one user.
+  - Software owner: exactly one user.
+  - Software participants: multiple users.
+  - Software managers: multiple users.
+  - The same user may hold multiple roles on the same project.
+  - Unique business key: project group + project name + release version.
+  - Status enum: not_started | in_progress | completed.
+  - Priority enum: high | medium | low.
+  - Progress is an integer from 0 to 100.
+  - Dates use Asia/Shanghai local-date semantics in YYYY-MM-DD.
+  - Delete is soft delete and hidden by default.
+
+rules:
+  design:
+    - Keep design.md as the source of architectural decisions and business rationale.
+    - When implementation contracts are frozen outside design.md, express them explicitly in specs as canonical API, query, payload, and error requirements.
+  spec:
+    - Add implementation-ready requirements for canonical endpoints, DTO shapes, query semantics, structured errors, and concurrency behavior.
+    - Prefer stable field names and deterministic defaults over ambiguous wording.
+    - Freeze single-value query semantics unless a requirement explicitly widens filter behavior.
+    - Keep project detail responses rich and project list rows flattened for UI consumption.
+    - For dashboard distributions, require exhaustive buckets including zero-count buckets.
+    - Express persistence decisions with canonical model names, field names, unique constraints, and index expectations.
+    - For every new contract, include at least one success scenario and one rejection or edge scenario when applicable.
+  tasks:
+    - Add a contract-freeze phase before implementation work starts.
+    - Keep contract work separate from implementation work.
+    - Call out repository scaffold decisions explicitly when the workspace does not yet contain application skeletons.
+    - Reflect the approved repository layout, route strategy, persistence defaults, and error-status defaults in implementation tasks.

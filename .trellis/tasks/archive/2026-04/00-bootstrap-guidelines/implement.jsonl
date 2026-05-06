@@ -1,0 +1,14 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend development guide"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "This task fills backend guidelines based on actual backend module layout."}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "This task documents Prisma schema, migration, and query conventions."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "This task documents API error and validation conventions used by the Nest backend."}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "This task documents current backend logging behavior and guardrails."}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "This task documents current backend quality and testing conventions."}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "This task fills frontend structure guidance from the Vue app layout."}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "This task documents Vue component patterns and Element Plus usage."}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "This task should explicitly capture that the project currently uses Vue composables inside components instead of standalone hooks."}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "This task documents current state management choices in the Vue frontend."}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "This task documents shared contracts and DTO typing patterns across frontend and backend."}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "This task documents current frontend quality, testing, and review expectations."}

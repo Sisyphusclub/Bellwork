@@ -1,0 +1,15 @@
+.ace-tool/
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.tmp/
+release/
+.trellis/.developer
+.trellis/workspace/
+.claude/settings.local.json
+apps/web/dist-offline/
+apps/web/assets/
+apps/web/offline-single/
+apps/web/.tmp/
